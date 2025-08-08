@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>VIP Leilões - Rastreamento de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="vip-leiloes-logo.svg" alt="VIP Leilões" class="logo">
+            <h1>🔍 VIP Leilões</h1>
+            <p>Cadastro e Rastreamento de Veículos</p>
+        </div>
+
+        <div class="form-section" id="orderForm">
+            <h2>🚗 Cadastrar Novo Veículo</h2>
+            <form id="newOrderForm">
+                <div class="form-group">
+                    <label for="clientName">Nome do Proprietário:</label>
+                    <input type="text" id="clientName" name="clientName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product">Veículo (Modelo/Placa):</label>
+                    <input type="text" id="product" name="product" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">🚗 Cadastrar Veículo</button>
+            </form>
+        </div>
+
+        <div class="tracking-form">
+            <h2>🔍 Rastrear Veículo Existente</h2>
+            <div class="input-group">
+                <input type="text" id="searchCode" placeholder="Ex: RT1A2B3C4D5E" maxlength="20">
+                <button onclick="searchOrder()">🔍 Rastrear</button>
+            </div>
+        </div>
+
+        <main class="tracking-container">
+
+            <!-- Informações do pedido -->
+            <div id="orderInfo" class="tracking-info" style="display: none;">
+                <h2>✅ Veículo Encontrado!</h2>
+                
+                <div class="tracking-code" id="trackingCode"></div>
+                
+                <div style="text-align: left; margin: 20px 0;">
+                    <p><strong>Proprietário:</strong> <span id="customerName"></span></p>
+                    <p><strong>Veículo:</strong> <span id="product"></span></p>
+                    <p><strong>Data do Cadastro:</strong> <span id="orderDate"></span></p>
+                </div>
+                
+                <div class="status" id="status"></div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #e3f2fd; border-radius: 10px; border-left: 4px solid #2196f3;">
+                    <h3 style="color: #1976d2; margin-bottom: 10px;">🚗 Status do Veículo</h3>
+                    <div style="text-align: left;">
+                        <p>✅ <strong>Veículo Cadastrado</strong> - Seu veículo foi registrado com sucesso</p>
+                        <p style="color: #666; margin-top: 5px;">⏳ Sistema de rastreamento ativo</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensagem de erro -->
+            <div id="errorMessage" class="tracking-info" style="display: none; background: #ffebee; border-left-color: #f44336;">
+                <h2>❌ Veículo não encontrado</h2>
+                <p>Verifique se o código foi digitado corretamente.</p>
+                <p style="margin-top: 10px; color: #666;">O código deve ter o formato: <strong>RT + letras e números</strong></p>
+            </div>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Leilões - Rastreamento de Pedido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VIP Leilões</h1>
+            <p>Rastreamento do seu pedido</p>
+        </header>
+
+        <main class="tracking-container">
+            <!-- Busca manual de pedido -->
+            <div class="form-group">
+                <label for="searchCode">Digite o código de rastreamento:</label>
+                <div style="display: flex; gap: 10px; align-items: end;">
+                    <input type="text" id="searchCode" placeholder="Ex: 7A1B2C3D4E5F" style="flex: 1;">
+                    <button onclick="searchOrder()" class="submit-btn" style="margin: 0; padding: 12px 20px;">Buscar</button>
+                </div>
+            </div>
+
+            <!-- Informações do pedido -->
+            <div id="orderInfo" class="tracking-info" style="display: none;">
+                <h2>✅ Pedido Encontrado!</h2>
+                
+                <div class="tracking-code" id="trackingCode"></div>
+                
+                <div style="text-align: left; margin: 20px 0;">
+                    <p><strong>Cliente:</strong> <span id="customerName"></span></p>
+                    <p><strong>Produto:</strong> <span id="product"></span></p>
+                    <p><strong>Data do Pedido:</strong> <span id="orderDate"></span></p>
+                </div>
+                
+                <div class="status" id="status"></div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #e3f2fd; border-radius: 10px; border-left: 4px solid #2196f3;">
+                    <h3 style="color: #1976d2; margin-bottom: 10px;">📋 Status do Pedido</h3>
+                    <div style="text-align: left;">
+                        <p>✅ <strong>Pedido Recebido</strong> - Seu pedido foi registrado com sucesso</p>
+                        <p style="color: #666; margin-top: 5px;">⏳ Em breve entraremos em contato para confirmar os detalhes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensagem de erro -->
+            <div id="errorMessage" class="tracking-info" style="display: none; background: #ffebee; border-left-color: #f44336;">
+                <h2>❌ Pedido não encontrado</h2>
+                <p>Verifique se o código foi digitado corretamente.</p>
+                <p style="margin-top: 10px; color: #666;">O código deve ter o formato: <strong>RT + letras e números</strong></p>
+            </div>
+
+            <!-- Botões de ação -->
+            <div style="margin-top: 30px;">
+                <button onclick="goBack()" class="back-btn">← Fazer Novo Pedido</button>
+            </div>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Executar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            displayTrackingInfo();
+        });
+    </script>
+</body>
+</html>
